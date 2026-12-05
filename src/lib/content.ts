@@ -10,7 +10,7 @@ export const profile = {
   location: "Karachi, Pakistan · Remote worldwide",
   email: "mahnoormuhammadnaeem99@gmail.com",
   phone: "+92 315 3154540",
-  github: "https://github.com/engr-mahnoor-naeem",
+  github: "https://github.com/noor-grace-taylor",
   linkedin: "https://linkedin.com/in/engr-mahnoor-naeem",
   cv: "/Mahnoor_Naeem_CV.pdf",
   available: "Open to full-time roles & freelance projects",

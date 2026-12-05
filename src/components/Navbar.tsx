@@ -1,0 +1,121 @@
+"use client";
+
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { useEffect, useState } from "react";
+import { Menu, Search, X } from "lucide-react";
+import { nav, profile } from "@/lib/content";
+
+export default function Navbar() {
+  const { scrollY } = useScroll();
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
+  const [open, setOpen] = useState(false);
+
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    setHidden(y > prev && y > 400 && !open);
+    setScrolled(y > 30);
+  });
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    nav.forEach((n) => { const el = document.getElementById(n.id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <>
+      <motion.header
+        initial={false}
+        animate={{ y: hidden ? -100 : 0 }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed inset-x-0 top-4 z-50 flex justify-center px-4"
+      >
+        <nav
+          className={`flex w-full max-w-6xl items-center justify-between rounded-full px-3 py-2 transition-all duration-300 ${
+            scrolled ? "glass shadow-[0_10px_30px_-14px_rgb(17_17_24/0.25)]" : "border border-transparent"
+          }`}
+        >
+          <a href="#top" className="flex items-center gap-2 rounded-full pl-1 pr-3 font-display text-lg font-semibold">
+            <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan text-sm font-bold text-ink">
+              MN
+            </span>
+            <span className="hidden sm:inline">mahnoor<span className="text-cyan">.</span>ai</span>
+          </a>
+
+          <ul className="hidden items-center gap-1 lg:flex">
+            {nav.map((n) => (
+              <li key={n.id}>
+                <a href={`#${n.id}`} className="relative block rounded-full px-4 py-2 text-sm text-fg/75 transition-colors hover:text-fg">
+                  {active === n.id && (
+                    <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-fg/10" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                  )}
+                  {n.label}
+                  {n.count && <sup className="ml-0.5 font-mono text-[10px] text-cyan">[{n.count}]</sup>}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => window.dispatchEvent(new Event("open-palette"))}
+              aria-label="Open command palette"
+              data-cursor="Search"
+              className="hidden items-center gap-2 rounded-full glass px-3 py-2 font-mono text-xs text-muted transition hover:text-fg md:flex"
+            >
+              <Search className="size-3.5" /> <kbd>Ctrl K</kbd>
+            </button>
+            <a
+              href="#contact"
+              className="hidden items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-cyan md:flex"
+            >
+              <span className="size-2 rounded-full bg-emerald-500 animate-pulse-dot" />
+              Hire me
+            </a>
+            <button
+              onClick={() => setOpen(true)}
+              className="grid size-11 place-items-center rounded-full glass lg:hidden"
+              aria-label="Open menu"
+            >
+              <Menu className="size-5" />
+            </button>
+          </div>
+        </nav>
+      </motion.header>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ clipPath: "circle(0% at 95% 5%)" }}
+            animate={{ clipPath: "circle(150% at 95% 5%)" }}
+            exit={{ clipPath: "circle(0% at 95% 5%)" }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[80] flex flex-col bg-ink-2 px-6 pb-10 pt-6"
+          >
+            <div className="flex justify-end">
+              <button onClick={() => setOpen(false)} className="grid size-11 place-items-center rounded-full glass" aria-label="Close menu">
+                <X className="size-5" />
+              </button>
+            </div>
+            <ul className="mt-10 flex flex-1 flex-col gap-2">
+              {nav.map((n, i) => (
+                <motion.li key={n.id} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.08 + i * 0.04 }}>
+                  <a onClick={() => setOpen(false)} href={`#${n.id}`} className="flex items-baseline gap-4 py-2 font-display text-4xl font-semibold">
+                    <span className="font-mono text-sm text-cyan">0{i + 1}</span>
+                    {n.label}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+            <p className="eyebrow">{profile.email}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

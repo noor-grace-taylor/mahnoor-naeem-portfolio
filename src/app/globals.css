@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Light, high-contrast editorial theme.
+   Token names are kept from the original dark design:
+     ink / ink-2 / ink-3 = page background / raised surface / sunken surface
+     fg / muted          = primary / secondary text
+   `.theme-dark` (below) re-declares them for the few deliberately dark
+   blocks: product mockups, the hero terminal card and the footer.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-ink: #faf9f6;
+  --color-ink-2: #ffffff;
+  --color-ink-3: #f1efe9;
+  --color-line: rgb(17 17 24 / 0.1);
+  --color-fg: #111118;
+  --color-muted: #52525e;
+  --color-violet: #5134e8;
+  --color-cyan: #0b6e86;
+  --color-star: #b45309;
+  --color-pink: #be185d;
+
+  --font-sans: var(--nf-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--nf-display), var(--nf-sans), sans-serif;
+  --font-serif: var(--nf-serif), Georgia, serif;
+  --font-mono: var(--nf-mono), ui-monospace, monospace;
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-rev: marquee 30s linear infinite reverse;
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-pulse-dot: pulse-dot 1.6s ease-out infinite;
+  --animate-shine: shine 4s linear infinite;
+}
+
+/* Dark islands: same token names, original night palette. */
+.theme-dark {
+  --color-ink: #07061a;
+  --color-ink-2: #0e0c27;
+  --color-ink-3: #17143c;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-fg: #f1efff;
+  --color-muted: #a6a3cc;
+  --color-violet: #8b7cff;
+  --color-cyan: #5ee7f7;
+  --color-star: #ffd66b;
+  --color-pink: #ff8ad8;
+  color: var(--color-fg);
+  color-scheme: dark;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgb(16 185 129 / 0.6); }
+  100% { box-shadow: 0 0 0 9px rgb(16 185 129 / 0); }
+}
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+/* CSS-first entrance animations: they start on the very first paint,
+   without waiting for JavaScript, so the hero appears instantly. */
+@keyframes rise {
+  from { transform: translateY(108%) rotate(5deg); }
+  to { transform: none; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.94) rotate(-2deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes aurora-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(14%, 10%) scale(1.2); }
+}
+@keyframes aurora-b {
+  0%, 100% { transform: translate(0, 0) scale(1.1); }
+  50% { transform: translate(-12%, -8%) scale(0.9); }
+}
+@keyframes aurora-c {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-6%, 12%) scale(1.25); }
+}
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes drop { from { transform: translateY(-100%); } to { transform: translateY(200%); } }
+.rise { animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fade-up { animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.pop { animation: pop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.caret::after { content: "▍"; margin-left: 2px; color: var(--color-cyan); animation: blink 1s steps(1) infinite; }
+
+html {
+  overflow-x: clip;
+  background: var(--color-ink);
+  color-scheme: light;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--color-violet); color: white; }
+
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-fg) 0%, var(--color-violet) 32%, var(--color-cyan) 62%, var(--color-violet) 82%, var(--color-fg) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 4s linear infinite;
+}
+
+/* Raised card: solid white with a hairline border and a soft shadow on
+   the light theme; a translucent panel inside .theme-dark. */
+@utility glass {
+  background: color-mix(in oklab, var(--color-ink-2) 82%, transparent);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 1px 2px rgb(17 17 24 / 0.04), 0 10px 30px -18px rgb(17 17 24 / 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--color-fg) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--color-fg) 6%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Spotlight card: follows the mouse via --x / --y */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), color-mix(in oklab, var(--color-violet) 10%, transparent), transparent 60%);
+}
+.spotlight:hover::before { opacity: 1; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

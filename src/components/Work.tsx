@@ -20,9 +20,8 @@ function CaseCard({ p, i, n, progress, stack }: { p: Project; i: number; n: numb
         <div className="pointer-events-none absolute -left-20 -top-20 size-72 rounded-full blur-[110px]" style={{ background: p.accent, opacity: 0.1 }} />
         <div className="relative flex flex-col">
           <div className="flex items-center gap-3 font-mono text-xs text-muted">
-            <span style={{ color: p.accent }}>0{i + 1}</span>
-            <span className="h-px w-8 bg-fg/20" />
-            <span>{p.tag}</span>
+            <span className="size-2 rounded-full" style={{ background: p.accent }} />
+            <span className="uppercase tracking-[0.14em]">{p.tag}</span>
             <span className="ml-auto">{p.year}</span>
           </div>
           <h3 className="mt-5 font-display text-4xl font-bold tracking-tight md:text-5xl">{p.name}</h3>
@@ -36,7 +35,7 @@ function CaseCard({ p, i, n, progress, stack }: { p: Project; i: number; n: numb
               </button>
             ))}
           </div>
-          <motion.p key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-4 min-h-[6rem] text-muted">
+          <motion.p key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="mt-4 min-h-[6rem] text-muted">
             {p[tab]}
           </motion.p>
 
@@ -88,7 +87,6 @@ function MoreRail() {
   const [dist, setDist] = useState(0);
   const { scrollYProgress } = useScroll({ target: outer, offset: ["start start", "end end"] });
   const x = useTransform(scrollYProgress, [0, 1], [0, -dist]);
-  const [idx, setIdx] = useState(1);
 
   useEffect(() => {
     const measure = () => setDist(Math.max(0, (track.current?.scrollWidth ?? 0) - window.innerWidth + 40));
@@ -96,24 +94,25 @@ function MoreRail() {
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, []);
-  useEffect(() => scrollYProgress.on("change", (v) => setIdx(Math.min(moreProjects.length, Math.floor(v * moreProjects.length) + 1))), [scrollYProgress]);
 
   return (
     <div ref={outer} className="relative mt-32" style={{ height: `calc(100vh + ${dist}px)` }}>
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div className="mx-auto mb-10 flex w-full max-w-7xl items-end justify-between px-5 md:px-8">
           <h3 className="font-display text-3xl font-semibold tracking-tight md:text-5xl">More things <span className="font-serif font-normal italic text-gradient">I&apos;ve shipped</span></h3>
-          <p className="hidden font-mono text-sm text-muted md:block">scroll → {String(idx).padStart(2, "0")} / {String(moreProjects.length).padStart(2, "0")}</p>
+          <div className="hidden h-1 w-40 overflow-hidden rounded-full bg-fg/10 md:block">
+            <motion.div style={{ scaleX: scrollYProgress }} className="h-full origin-left bg-gradient-to-r from-violet to-cyan" />
+          </div>
         </div>
         <motion.div ref={track} style={{ x }} className="flex gap-5 pl-5 md:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
-          {moreProjects.map((m, i) => (
-            <article key={m.name} className="group flex w-[82vw] shrink-0 flex-col overflow-hidden rounded-3xl glass sm:w-[420px]">
+          {moreProjects.map((m) => (
+            <article key={m.name} className="group flex w-[82vw] shrink-0 flex-col overflow-hidden rounded-3xl glass transition-transform duration-300 hover:-translate-y-1.5 sm:w-[420px]">
               <div className="relative aspect-[16/10] overflow-hidden border-b border-fg/10 bg-ink-3">
                 {m.image ? (
                   <Image src={m.image} alt={`${m.name} preview`} fill sizes="420px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                 ) : (
                   <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_30%_20%,rgb(81_52_232/0.22),transparent_55%),radial-gradient(circle_at_80%_90%,rgb(11_110_134/0.18),transparent_50%)]">
-                    <span className="font-display text-7xl font-bold text-fg/15 transition-transform duration-500 group-hover:scale-110">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-display text-6xl font-bold tracking-tight text-fg/15 transition-transform duration-500 group-hover:scale-110">{m.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
                   </div>
                 )}
               </div>
@@ -136,7 +135,7 @@ export default function Work() {
     <section id="work" className="relative py-28 md:py-36">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading
-          index="03" label="Selected work" title="Products I've" accent="designed & shipped."
+          label="Selected work" title="Products I've" accent="designed & shipped."
           kicker="Real systems running on real servers — each one built around a business problem, not a demo."
         />
         <FeaturedStack />

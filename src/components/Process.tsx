@@ -13,10 +13,10 @@ function Step({ s, i, onActive }: { s: (typeof process)[number]; i: number; onAc
     <motion.div
       ref={ref}
       animate={{ opacity: inView ? 1 : 0.35 }}
-      transition={{ duration: 0.25 }}
+      transition={{ duration: 0.2 }}
       className="border-t border-fg/10 py-10 md:py-14"
     >
-      <p className="font-mono text-sm text-cyan">0{i + 1} / 0{process.length}</p>
+      <span className="block h-1 w-10 rounded-full bg-gradient-to-r from-violet to-cyan" />
       <h3 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-6xl">{s.title}</h3>
       <p className="mt-4 max-w-lg text-lg text-muted">{s.text}</p>
       <ul className="mt-6 flex flex-wrap gap-2">
@@ -30,13 +30,13 @@ export default function Process() {
   const [active, setActive] = useState(0);
   return (
     <section id="process" className="relative mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
-      <SectionHeading index="04" label="Process" title="Built to" accent="last." kicker="A calm, transparent process — you always know what's being built, why, and when it ships." />
+      <SectionHeading label="Process" title="Built to" accent="last." kicker="A calm, transparent process — you always know what's being built, why, and when it ships." />
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="hidden lg:block">
           <div className="sticky top-32 overflow-hidden rounded-[2rem] glass p-10">
             <p className="eyebrow">now in</p>
             <div className="relative mt-4 h-[9rem] overflow-hidden">
-              <motion.div animate={{ y: `-${active * 9}rem` }} transition={{ type: "spring", stiffness: 120, damping: 20 }}>
+              <motion.div animate={{ y: `-${active * 9}rem` }} transition={{ type: "spring", stiffness: 260, damping: 28 }}>
                 {process.map((s) => (
                   <p key={s.title} className="h-[9rem] font-display text-8xl font-bold leading-[9rem] tracking-tight text-gradient">{s.title}</p>
                 ))}
@@ -49,7 +49,6 @@ export default function Process() {
                 </span>
               ))}
             </div>
-            <p className="mt-6 font-mono text-sm text-muted">step 0{active + 1} of 0{process.length}</p>
           </div>
         </div>
         <div>

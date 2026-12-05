@@ -6,17 +6,17 @@ import clsx from "clsx";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/** Fades + lifts children into view once. */
+/** Fades, lifts and un-blurs children into view once. Quick and light. */
 export function Reveal({
-  children, delay = 0, y = 18, className,
+  children, delay = 0, y = 16, className,
 }: { children: ReactNode; delay?: number; y?: number; className?: string }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.55, delay, ease }}
+      initial={{ opacity: 0, y, filter: "blur(6px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.4, delay, ease }}
     >
       {children}
     </motion.div>
@@ -25,7 +25,7 @@ export function Reveal({
 
 /** Splits text into words that slide up from a mask. */
 export function SplitText({
-  text, className, delay = 0, stagger = 0.03,
+  text, className, delay = 0, stagger = 0.02,
 }: { text: string; className?: string; delay?: number; stagger?: number }) {
   const words = text.split(" ");
   return (
@@ -34,13 +34,13 @@ export function SplitText({
         <span key={i} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom" aria-hidden>
           <motion.span
             className="inline-block"
-            initial={{ y: "110%" }}
-            whileInView={{ y: "0%" }}
+            initial={{ y: "105%", rotate: 3 }}
+            whileInView={{ y: "0%", rotate: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.55, delay: delay + i * stagger, ease }}
+            transition={{ duration: 0.45, delay: delay + i * stagger, ease }}
           >
             {w}
-            {i < words.length - 1 ? " " : ""}
+            {i < words.length - 1 ? " " : ""}
           </motion.span>
         </span>
       ))}
@@ -48,18 +48,26 @@ export function SplitText({
   );
 }
 
+/** Small pill label that sits above a section title. */
+export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <span className={clsx("inline-flex items-center gap-2 rounded-full border border-fg/10 bg-ink-2/80 py-1.5 pl-2.5 pr-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-fg/70 shadow-[0_1px_2px_rgb(17_17_24/0.04)] backdrop-blur", className)}>
+      <span className="relative flex size-1.5">
+        <span className="absolute inset-0 animate-ping rounded-full bg-violet/60" />
+        <span className="relative size-1.5 rounded-full bg-gradient-to-r from-violet to-cyan" />
+      </span>
+      {children}
+    </span>
+  );
+}
+
 export function SectionHeading({
-  index, label, title, accent, kicker,
-}: { index: string; label: string; title: string; accent?: string; kicker?: string }) {
+  label, title, accent, kicker,
+}: { label: string; title: string; accent?: string; kicker?: string }) {
   return (
     <div className="mb-14 md:mb-20">
-      <Reveal>
-        <div className="eyebrow mb-5 flex items-center gap-3">
-          <span className="text-star">✦</span>
-          <span>({index})</span>
-          <span className="h-px w-10 bg-fg/20" />
-          <span>{label}</span>
-        </div>
+      <Reveal className="mb-6">
+        <Eyebrow>{label}</Eyebrow>
       </Reveal>
       <h2 className="font-display text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl md:text-7xl">
         <SplitText text={title} />
@@ -67,17 +75,37 @@ export function SectionHeading({
           <>
             {" "}
             <span className="font-serif font-normal italic text-gradient">
-              <SplitText text={accent} delay={0.08} />
+              <SplitText text={accent} delay={0.06} />
             </span>
           </>
         )}
       </h2>
       {kicker && (
-        <Reveal delay={0.1}>
+        <Reveal delay={0.08}>
           <p className="mt-6 max-w-2xl text-lg text-muted">{kicker}</p>
         </Reveal>
       )}
     </div>
+  );
+}
+
+/** Card that tilts toward the cursor in 3D. */
+export function Tilt({ children, className, max = 8 }: { children: ReactNode; className?: string; max?: number }) {
+  const rx = useSpring(0, { stiffness: 260, damping: 22 });
+  const ry = useSpring(0, { stiffness: 260, damping: 22 });
+  return (
+    <motion.div
+      className={className}
+      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
+      onMouseMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        ry.set(((e.clientX - r.left) / r.width - 0.5) * max * 2);
+        rx.set(-((e.clientY - r.top) / r.height - 0.5) * max * 2);
+      }}
+      onMouseLeave={() => { rx.set(0); ry.set(0); }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
@@ -110,7 +138,7 @@ export function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const [v, setV] = useState(0);
   useEffect(() => {
     if (!inView) return;
-    const c = animate(0, to, { duration: 1.1, ease: "easeOut", onUpdate: (n) => setV(Math.round(n)) });
+    const c = animate(0, to, { duration: 0.9, ease: "easeOut", onUpdate: (n) => setV(Math.round(n)) });
     return () => c.stop();
   }, [inView, to]);
   return <span ref={ref}>{v}{suffix}</span>;

@@ -388,9 +388,9 @@ export const marquee = [
 
 export const nav = [
   { id: "about", label: "About" },
-  { id: "services", label: "Services", count: services.length },
-  { id: "work", label: "Work", count: featured.length + moreProjects.length },
-  { id: "process", label: "Process", count: process.length },
-  { id: "experience", label: "Experience", count: experience.length },
+  { id: "services", label: "Services" },
+  { id: "work", label: "Work" },
+  { id: "process", label: "Process" },
+  { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];

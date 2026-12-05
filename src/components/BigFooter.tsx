@@ -57,7 +57,7 @@ export default function BigFooter() {
 
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 pb-28 pt-8 text-sm text-muted md:px-8">
         <p>© {new Date().getFullYear()} {profile.name} · {profile.role}</p>
-        <p className="hidden md:block">Built with Next.js, Motion & a lot of ✦</p>
+        <p className="hidden md:block">Designed & engineered by Mahnoor Naeem</p>
         <a href="#top" className="flex items-center gap-2 rounded-full glass px-4 py-2 text-fg hover:bg-fg/10">Back to top <ArrowUp className="size-4" /></a>
       </div>
     </footer>

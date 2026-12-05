@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useState } from "react";
-import { Menu, Search, X } from "lucide-react";
+import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 import { nav, profile } from "@/lib/content";
 
 export default function Navbar() {
@@ -55,7 +55,6 @@ export default function Navbar() {
                     <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-fg/10" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
                   )}
                   {n.label}
-                  {n.count && <sup className="ml-0.5 font-mono text-[10px] text-cyan">[{n.count}]</sup>}
                 </a>
               </li>
             ))}
@@ -94,7 +93,7 @@ export default function Navbar() {
             initial={{ clipPath: "circle(0% at 95% 5%)" }}
             animate={{ clipPath: "circle(150% at 95% 5%)" }}
             exit={{ clipPath: "circle(0% at 95% 5%)" }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-[80] flex flex-col bg-ink-2 px-6 pb-10 pt-6"
           >
             <div className="flex justify-end">
@@ -104,10 +103,10 @@ export default function Navbar() {
             </div>
             <ul className="mt-10 flex flex-1 flex-col gap-2">
               {nav.map((n, i) => (
-                <motion.li key={n.id} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.08 + i * 0.04 }}>
-                  <a onClick={() => setOpen(false)} href={`#${n.id}`} className="flex items-baseline gap-4 py-2 font-display text-4xl font-semibold">
-                    <span className="font-mono text-sm text-cyan">0{i + 1}</span>
+                <motion.li key={n.id} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.06 + i * 0.03, duration: 0.3 }}>
+                  <a onClick={() => setOpen(false)} href={`#${n.id}`} className="group flex items-center justify-between border-b border-fg/10 py-4 font-display text-4xl font-semibold">
                     {n.label}
+                    <ArrowUpRight className="size-6 text-muted transition-transform group-hover:rotate-45 group-hover:text-cyan" />
                   </a>
                 </motion.li>
               ))}

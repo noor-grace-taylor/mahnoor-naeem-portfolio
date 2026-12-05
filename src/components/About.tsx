@@ -4,10 +4,10 @@ import { motion, useScroll, useTransform, type MotionValue } from "motion/react"
 import { useRef } from "react";
 import { GraduationCap, Award } from "lucide-react";
 import { profile, stats, education } from "@/lib/content";
-import { Counter, Reveal } from "./ui";
+import { Counter, Eyebrow, Reveal } from "./ui";
 
 function Word({ children, range, progress }: { children: string; range: [number, number]; progress: MotionValue<number> }) {
-  const opacity = useTransform(progress, range, [0.14, 1]);
+  const opacity = useTransform(progress, range, [0.12, 1]);
   return <motion.span style={{ opacity }} className="mr-[0.25em] inline-block">{children}</motion.span>;
 }
 
@@ -19,9 +19,7 @@ export default function About() {
   return (
     <section id="about" className="relative mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-40">
       <Reveal>
-        <div className="eyebrow mb-10 flex items-center gap-3">
-          <span className="text-star">✦</span><span>(01)</span><span className="h-px w-10 bg-fg/20" /><span>About me</span>
-        </div>
+        <div className="mb-10"><Eyebrow>About me</Eyebrow></div>
       </Reveal>
 
       <p ref={ref} className="font-display text-3xl font-medium leading-[1.25] tracking-tight md:text-5xl">

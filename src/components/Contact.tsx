@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ArrowUp, ArrowUpRight, Check, Copy, Download, Mail, MapPin, Phone, Send } from "lucide-react";
 import { profile, services } from "@/lib/content";
 import { Marquee } from "./Marquee";
-import { GithubIcon, LinkedinIcon, Magnetic, Reveal, SplitText } from "./ui";
+import { Eyebrow, GithubIcon, LinkedinIcon, Magnetic, Reveal, SplitText } from "./ui";
 
 // Free key from https://web3forms.com (enter your email, the key arrives in your inbox).
 // Put it in .env.local as NEXT_PUBLIC_WEB3FORMS_KEY=... and rebuild. Without it the
@@ -74,7 +74,7 @@ export function Contact() {
       <div className="absolute left-1/2 top-40 size-[700px] -translate-x-1/2 rounded-full bg-violet/20 blur-[160px]" />
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
-          <div className="eyebrow mb-6 flex items-center gap-3"><span className="text-star">✦</span><span>(07)</span><span className="h-px w-10 bg-fg/20" /><span>Get in touch</span></div>
+          <div className="mb-6"><Eyebrow>Get in touch</Eyebrow></div>
         </Reveal>
         <h2 className="font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-6xl md:text-8xl">
           <SplitText text="Have an idea?" /><br />

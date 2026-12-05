@@ -11,7 +11,7 @@ export function Experience() {
   const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 25 });
   return (
     <section id="experience" className="relative mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
-      <SectionHeading index="05" label="Experience" title="Where I've" accent="made impact." />
+      <SectionHeading label="Experience" title="Where I've" accent="made impact." />
       <div ref={ref} className="relative pl-8 md:pl-0">
         <div className="absolute left-0 top-0 h-full w-px bg-fg/10 md:left-[calc(30%-0.5px)]" />
         <motion.div style={{ scaleY }} className="absolute left-0 top-0 h-full w-px origin-top bg-gradient-to-b from-violet via-cyan to-star md:left-[calc(30%-0.5px)]" />
@@ -39,14 +39,13 @@ export function Experience() {
 export function Skills() {
   return (
     <section id="skills" className="relative mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
-      <SectionHeading index="06" label="Toolbox" title="The stack" accent="I work with." />
+      <SectionHeading label="Toolbox" title="The stack" accent="I work with." />
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {skills.map((g, gi) => (
           <Reveal key={g.group} delay={(gi % 3) * 0.05}>
-            <div onMouseMove={spotlight} className="spotlight h-full rounded-3xl glass p-7">
+            <div onMouseMove={spotlight} className="spotlight beam h-full rounded-3xl glass p-7">
               <div className="flex items-center justify-between">
                 <h3 className="font-display text-xl font-semibold">{g.group}</h3>
-                <span className="font-mono text-xs text-muted">{g.items.length}</span>
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
                 {g.items.map((s, i) => (
@@ -55,7 +54,7 @@ export function Skills() {
                     initial={{ opacity: 0, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    transition={{ delay: i * 0.015, duration: 0.3 }}
+                    transition={{ delay: i * 0.012, duration: 0.25 }}
                     whileHover={{ y: -3 }}
                     className="cursor-default rounded-xl border border-fg/10 bg-ink-2 px-3 py-1.5 text-sm transition-colors hover:border-cyan/50 hover:text-cyan"
                   >

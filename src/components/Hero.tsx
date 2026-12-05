@@ -3,9 +3,9 @@
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Download, Sparkles } from "lucide-react";
+import { ArrowDownRight, Download, MapPin, Sparkles } from "lucide-react";
 import NeuralCanvas from "./NeuralCanvas";
-import { GithubIcon, LinkedinIcon, Magnetic } from "./ui";
+import { GithubIcon, LinkedinIcon, Magnetic, Tilt } from "./ui";
 import { LocalTime } from "./LocalTime";
 import { profile } from "@/lib/content";
 
@@ -16,7 +16,7 @@ function Letters({ word, delay, className }: { word: string; delay: number; clas
   return (
     <span className={`inline-flex overflow-hidden pb-[0.06em] ${className ?? ""}`} aria-hidden>
       {word.split("").map((ch, i) => (
-        <span key={i} className="rise inline-block" style={{ animationDelay: `${delay + i * 0.025}s` }}>
+        <span key={i} className="rise inline-block" style={{ animationDelay: `${delay + i * 0.018}s` }}>
           {ch}
         </span>
       ))}
@@ -27,7 +27,7 @@ function Letters({ word, delay, className }: { word: string; delay: number; clas
 function Rotator() {
   const [i, setI] = useState(0);
   useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % profile.rotating.length), 2000);
+    const t = setInterval(() => setI((n) => (n + 1) % profile.rotating.length), 1800);
     return () => clearInterval(t);
   }, []);
   return (
@@ -35,10 +35,10 @@ function Rotator() {
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={i}
-          initial={{ y: "100%", opacity: 0 }}
-          animate={{ y: "0%", opacity: 1 }}
-          exit={{ y: "-100%", opacity: 0 }}
-          transition={{ duration: 0.4, ease }}
+          initial={{ y: "100%", opacity: 0, filter: "blur(4px)" }}
+          animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+          exit={{ y: "-100%", opacity: 0, filter: "blur(4px)" }}
+          transition={{ duration: 0.35, ease }}
           className="whitespace-nowrap font-serif italic text-gradient"
         >
           {profile.rotating[i]}
@@ -91,20 +91,20 @@ export default function Hero() {
             <Letters word={profile.first} delay={0.05} />
             <br />
             <span className="flex items-end gap-4">
-              <Letters word={profile.last} delay={0.2} className="font-serif font-normal italic tracking-[-0.02em] text-gradient" />
-              <span className="pop mb-[0.2em] text-[0.32em] text-star" style={{ animationDelay: "0.45s" }} aria-hidden>✦</span>
+              <Letters word={profile.last} delay={0.14} className="font-serif font-normal italic tracking-[-0.02em] text-gradient" />
+              <span className="pop mb-[0.2em] text-[0.32em] text-star" style={{ animationDelay: "0.32s" }} aria-hidden>✦</span>
             </span>
           </h1>
 
-          <p className="fade-up mt-8 font-display text-2xl font-medium text-fg/90 md:text-4xl" style={{ animationDelay: "0.3s" }}>
+          <p className="fade-up mt-8 font-display text-2xl font-medium text-fg/90 md:text-4xl" style={{ animationDelay: "0.2s" }}>
             I build <Rotator />
           </p>
 
-          <p className="fade-up mt-5 max-w-xl text-lg leading-relaxed text-muted" style={{ animationDelay: "0.35s" }}>
+          <p className="fade-up mt-5 max-w-xl text-lg leading-relaxed text-muted" style={{ animationDelay: "0.25s" }}>
             {profile.intro}
           </p>
 
-          <div className="fade-up mt-10 flex flex-wrap items-center gap-4" style={{ animationDelay: "0.4s" }}>
+          <div className="fade-up mt-10 flex flex-wrap items-center gap-4" style={{ animationDelay: "0.3s" }}>
             <Magnetic>
               <a href="#work" data-cursor="Explore" className="group relative flex items-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-violet to-cyan px-7 py-4 font-medium text-ink shadow-[0_12px_36px_-12px_rgb(81_52_232/0.55)]">
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-500 group-hover:translate-x-full" />
@@ -131,7 +131,8 @@ export default function Hero() {
         </div>
 
         {/* portrait */}
-        <div className="pop relative mx-auto aspect-square w-full max-w-[420px]" style={{ animationDelay: "0.1s" }}>
+        <div className="pop relative mx-auto aspect-square w-full max-w-[420px]" style={{ animationDelay: "0.08s" }}>
+        <Tilt max={6} className="relative size-full">
           <div className="absolute -inset-8 animate-spin-slow rounded-full border border-dashed border-fg/10">
             {orbit.map((t, i) => {
               const a = (i / orbit.length) * Math.PI * 2;
@@ -147,23 +148,24 @@ export default function Hero() {
               <Image src="/mahnoor.webp" alt="Illustrated portrait of Mahnoor Naeem" fill priority fetchPriority="high" className="object-cover" sizes="420px" />
             </div>
           </div>
-          <div className="theme-dark fade-up absolute -bottom-6 -left-4 w-60 rounded-2xl glass p-4 font-mono text-[11px] leading-relaxed shadow-2xl sm:-left-10" style={{ animationDelay: "0.55s" }}>
+          <div className="theme-dark fade-up absolute -bottom-6 -left-4 w-60 rounded-2xl glass p-4 font-mono text-[11px] leading-relaxed shadow-2xl sm:-left-10" style={{ animationDelay: "0.4s" }}>
             <div className="mb-2 flex gap-1.5"><i className="size-2 rounded-full bg-red-400/80" /><i className="size-2 rounded-full bg-yellow-300/80" /><i className="size-2 rounded-full bg-emerald-400/80" /></div>
             <p className="text-muted">$ ollama run llama3.1</p>
             <p className="text-cyan">→ answer grounded in</p>
             <p className="caret text-fg">&nbsp;&nbsp;policy_2026.pdf · p.4 ✓</p>
           </div>
-          <div className="fade-up absolute -right-2 top-6 rounded-2xl glass px-4 py-3 text-sm shadow-2xl sm:-right-8" style={{ animationDelay: "0.6s" }}>
+          <div className="fade-up absolute -right-2 top-6 rounded-2xl glass px-4 py-3 text-sm shadow-2xl sm:-right-8" style={{ animationDelay: "0.45s" }}>
             <p className="font-display text-2xl font-bold text-star">100%</p>
             <p className="text-xs text-muted">on-prem · private AI</p>
           </div>
+        </Tilt>
         </div>
       </motion.div>
 
       {/* now strip */}
-      <div className="fade-up relative border-t border-fg/10 bg-ink-2/70 backdrop-blur" style={{ animationDelay: "0.6s" }}>
+      <div className="fade-up relative border-t border-fg/10 bg-ink-2/70 backdrop-blur" style={{ animationDelay: "0.45s" }}>
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted md:px-8">
-          <span>📍 Karachi · <LocalTime /> PKT</span>
+          <span className="flex items-center gap-1.5"><MapPin className="size-3.5" /> Karachi · <LocalTime /> PKT</span>
           <span className="hidden md:inline">Now building → <span className="text-cyan">AgentDesk · MCP agents</span></span>
           <span className="hidden sm:inline">Press <kbd className="rounded border border-fg/20 px-1.5 py-0.5 text-fg">Ctrl K</kbd> to navigate</span>
           <span className="flex items-center gap-2">scroll <span className="relative h-4 w-px overflow-hidden bg-fg/20"><span className="absolute inset-x-0 top-0 h-1/2 bg-cyan [animation:drop_1.6s_ease-in-out_infinite]" /></span></span>

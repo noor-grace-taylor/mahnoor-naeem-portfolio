@@ -16,7 +16,7 @@ export default function Services() {
   return (
     <section id="services" className="relative mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
       <SectionHeading
-        index="02" label="Services" title="What I can" accent="build for you."
+        label="Services" title="What I can" accent="build for you."
         kicker="From a chatbot that answers your customers tonight to a private AI platform for your whole company — designed, built and deployed end to end."
       />
 
@@ -27,17 +27,17 @@ export default function Services() {
             <motion.article
               key={s.id}
               onMouseMove={spotlight}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: (i % 3) * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className={`spotlight group relative overflow-hidden rounded-3xl glass p-7 md:p-9 ${spans[i]}`}
+              transition={{ duration: 0.4, delay: (i % 3) * 0.04, ease: [0.22, 1, 0.36, 1] }}
+              className={`spotlight beam group relative overflow-hidden rounded-3xl glass p-7 transition-transform duration-300 hover:-translate-y-1 md:p-9 ${spans[i]}`}
             >
               <div className="flex items-start justify-between">
                 <span className="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-violet/15 to-cyan/10 text-violet ring-1 ring-fg/10 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                   <Icon className="size-6" />
                 </span>
-                <span className="font-mono text-sm text-muted">0{i + 1}</span>
+                <span className="grid size-10 place-items-center rounded-full border border-fg/10 text-muted transition-all duration-300 group-hover:border-transparent group-hover:bg-fg group-hover:text-ink"><ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" /></span>
               </div>
               <h3 className="mt-8 font-display text-2xl font-semibold tracking-tight md:text-3xl">{s.title}</h3>
               <p className="mt-3 max-w-md text-muted">{s.blurb}</p>

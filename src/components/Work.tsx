@@ -132,7 +132,7 @@ function MoreRail() {
 
 export default function Work() {
   return (
-    <section id="work" className="relative py-28 md:py-36">
+    <section id="work" className="relative py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading
           label="Selected work" title="Products I've" accent="designed & shipped."

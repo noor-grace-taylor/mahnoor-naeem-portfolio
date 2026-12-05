@@ -17,7 +17,7 @@ export default function About() {
   const words = profile.about.split(" ");
 
   return (
-    <section id="about" className="relative mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-40">
+    <section id="about" className="relative mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-32">
       <Reveal>
         <div className="mb-10"><Eyebrow>About me</Eyebrow></div>
       </Reveal>

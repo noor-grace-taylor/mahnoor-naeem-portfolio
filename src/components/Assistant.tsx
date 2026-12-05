@@ -57,9 +57,9 @@ export default function Assistant() {
             onClick={() => setOpen(true)}
             data-cursor="Chat"
             aria-label="Ask my AI assistant"
-            className="fixed bottom-5 right-5 z-[75] flex items-center gap-2 rounded-full bg-gradient-to-r from-violet to-cyan p-1 pr-5 text-sm font-medium text-ink shadow-[0_10px_40px_-8px_rgb(139_124_255/0.9)]"
+            className="fixed bottom-5 right-5 z-[75] flex items-center gap-2 rounded-full bg-fg p-1 pr-5 text-sm font-medium text-ink shadow-[0_12px_32px_-10px_rgb(17_17_24/0.5)] ring-1 ring-white/10 transition-transform hover:-translate-y-0.5"
           >
-            <span className="relative grid size-11 place-items-center rounded-full bg-ink text-star">
+            <span className="relative grid size-10 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan text-white">
               <Sparkles className="size-5" />
               <span className="absolute inset-0 rounded-full animate-pulse-dot" />
             </span>
@@ -70,7 +70,7 @@ export default function Assistant() {
                   initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                   className="absolute -top-12 right-0 whitespace-nowrap rounded-xl glass px-3 py-2 text-xs text-fg"
                 >
-                  Curious? Ask me anything 👋
+                  Questions? Ask my AI assistant
                 </motion.span>
               )}
             </AnimatePresence>

@@ -29,7 +29,7 @@ function Step({ s, i, onActive }: { s: (typeof process)[number]; i: number; onAc
 export default function Process() {
   const [active, setActive] = useState(0);
   return (
-    <section id="process" className="relative mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
+    <section id="process" className="relative mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
       <SectionHeading label="Process" title="Built to" accent="last." kicker="A calm, transparent process — you always know what's being built, why, and when it ships." />
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="hidden lg:block">

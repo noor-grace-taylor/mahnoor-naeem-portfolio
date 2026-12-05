@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useSpring } from "motion/react";
 import { useRef } from "react";
+import { BrainCircuit, Database, LayoutTemplate, Server, ShieldCheck, Terminal } from "lucide-react";
 import { experience, skills } from "@/lib/content";
 import { Chip, Reveal, SectionHeading, spotlight } from "./ui";
 
@@ -10,7 +11,7 @@ export function Experience() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.7", "end 0.6"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 25 });
   return (
-    <section id="experience" className="relative mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
+    <section id="experience" className="relative mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
       <SectionHeading label="Experience" title="Where I've" accent="made impact." />
       <div ref={ref} className="relative pl-8 md:pl-0">
         <div className="absolute left-0 top-0 h-full w-px bg-fg/10 md:left-[calc(30%-0.5px)]" />
@@ -36,15 +37,20 @@ export function Experience() {
   );
 }
 
+const groupIcons: Record<string, React.ElementType> = {
+  "AI & LLMs": BrainCircuit, Backend: Server, Frontend: LayoutTemplate, Data: Database, DevOps: Terminal, "Automation & Security": ShieldCheck,
+};
+
 export function Skills() {
   return (
-    <section id="skills" className="relative mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
+    <section id="skills" className="relative mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
       <SectionHeading label="Toolbox" title="The stack" accent="I work with." />
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {skills.map((g, gi) => (
           <Reveal key={g.group} delay={(gi % 3) * 0.05}>
             <div onMouseMove={spotlight} className="spotlight beam h-full rounded-3xl glass p-7">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                {(() => { const I = groupIcons[g.group] ?? Server; return <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-violet/15 to-cyan/10 text-violet ring-1 ring-fg/10"><I className="size-5" /></span>; })()}
                 <h3 className="font-display text-xl font-semibold">{g.group}</h3>
               </div>
               <div className="mt-5 flex flex-wrap gap-2">

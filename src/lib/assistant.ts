@@ -9,7 +9,7 @@ const list = (xs: string[]) => xs.map((x) => `• ${x}`).join("\n");
 const intents: Intent[] = [
   {
     keys: ["hello", "hi", "hey", "salam", "assalam", "aoa"],
-    answer: () => `Hi! 👋 I'm Mahnoor's portfolio assistant. Ask me about her services, projects, experience or how to hire her.`,
+    answer: () => `Hi! I'm Mahnoor's portfolio assistant. Ask me about her services, projects, experience or how to hire her.`,
   },
   {
     keys: ["service", "offer", "help", "what do", "what can", "build for"],

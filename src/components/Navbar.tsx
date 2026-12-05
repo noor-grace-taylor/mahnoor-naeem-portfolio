@@ -40,19 +40,22 @@ export default function Navbar() {
             scrolled ? "glass shadow-[0_10px_30px_-14px_rgb(17_17_24/0.25)]" : "border border-transparent"
           }`}
         >
-          <a href="#top" className="flex items-center gap-2 rounded-full pl-1 pr-3 font-display text-lg font-semibold">
-            <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan text-sm font-bold text-ink">
+          <a href="#top" className="group flex items-center gap-3 rounded-full pl-1 pr-3">
+            <span className="grid size-9 place-items-center rounded-full bg-fg font-display text-sm font-bold text-ink transition-transform duration-300 group-hover:rotate-[-8deg]">
               MN
             </span>
-            <span className="hidden sm:inline">mahnoor<span className="text-cyan">.</span>ai</span>
+            <span className="hidden leading-tight sm:block">
+              <span className="block font-display text-[15px] font-semibold tracking-tight">Mahnoor Naeem</span>
+              <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted">AI Engineer</span>
+            </span>
           </a>
 
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className="hidden items-center gap-0.5 rounded-full border border-fg/[0.08] bg-fg/[0.03] p-1 lg:flex">
             {nav.map((n) => (
               <li key={n.id}>
-                <a href={`#${n.id}`} className="relative block rounded-full px-4 py-2 text-sm text-fg/75 transition-colors hover:text-fg">
+                <a href={`#${n.id}`} className={`relative isolate block rounded-full px-4 py-1.5 text-sm transition-colors ${active === n.id ? "text-fg" : "text-fg/60 hover:text-fg"}`}>
                   {active === n.id && (
-                    <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-fg/10" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                    <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-ink-2 shadow-[0_1px_3px_rgb(17_17_24/0.12)] ring-1 ring-fg/[0.06]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
                   )}
                   {n.label}
                 </a>
@@ -71,7 +74,7 @@ export default function Navbar() {
             </button>
             <a
               href="#contact"
-              className="hidden items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-cyan md:flex"
+              className="hidden items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink transition hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-8px_rgb(17_17_24/0.6)] md:flex"
             >
               <span className="size-2 rounded-full bg-emerald-500 animate-pulse-dot" />
               Hire me

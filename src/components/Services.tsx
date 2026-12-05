@@ -14,7 +14,7 @@ const spans = ["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-4
 
 export default function Services() {
   return (
-    <section id="services" className="relative mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
+    <section id="services" className="relative mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
       <SectionHeading
         label="Services" title="What I can" accent="build for you."
         kicker="From a chatbot that answers your customers tonight to a private AI platform for your whole company — designed, built and deployed end to end."

@@ -70,8 +70,8 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden pt-28 md:pt-36">
-      <div className="absolute left-1/2 top-40 size-[700px] -translate-x-1/2 rounded-full bg-violet/20 blur-[160px]" />
+    <section id="contact" className="relative overflow-hidden pt-20 md:pt-28">
+      <div className="absolute left-1/2 top-40 size-[600px] -translate-x-1/2 rounded-full bg-violet/10 blur-[160px]" />
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <div className="mb-6"><Eyebrow>Get in touch</Eyebrow></div>
